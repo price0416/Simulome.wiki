@@ -26,8 +26,33 @@ Simulome was developed in a linux/unix environment and requires the following li
 **Usage:**  
 _python simulome.py -f \<genome.fasta\> -a \<genome.gff\> -o \<destination\> \<RUN MODE\>  \<OPTIONAL ARGUMENTS\>_
 
-For detailed usage instructions, please see the Simulome manual.
+For detailed usage instructions, please see the [Simulome manual](https://github.com/price0416/Simulome/raw/master/Manual.pdf).
 
+
+### Examples
+* Simulate a genome based on e.coli containing 100 genes, output files to a folder called ecoli_simulation/.  
+    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 100_  
+
+* Simulate a genome based on e.coli containing 500 genes, and a variant of the simulated genome in which each gene contains 10 SNPs, output to a folder called ecoli_simulation/.  
+    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 500 --snp TRUE –s 10_  
+
+* Simulate a genome based on e.coli containing 500 genes, and a variant of the simulated genome in which each gene contains 10 SNPs that are concentrated in 50 base pair windows, output to a folder called ecoli_simulation/.  
+    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 500 --snp TRUE –s 10  -w 50_  
+
+* Simulate a genome based on e.coli containing 100 genes, and a variant of the simulated genome in which each gene contains an insertion event of length 100, output files to a folder called ecoli_simulation/.  
+    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 100 --indel 1 –n 100_  
+
+* Simulate a genome based on e.coli containing 100 genes, and a variant of the simulated genome in which each gene contains an insertion event of length 100, and two deletion events of length 25, output files to a folder called ecoli_simulation/.  
+    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 100 --indel 3 –n 100 –m 25 –d 2_  
+
+* Simulate a genome based on e.coli containing 100 genes, and a variant in which 10% of the genome is duplicated, output files to a folder called ecoli_simulation/.  
+    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 100 --duplicate TRUE  –c 10_  
+
+* Simulate a genome based on e.coli containing 100 genes, with a variant genome in which each gene contains 5 SNPs, an insertion of length 500, a deletion of length 100, 10% genome duplication, and random intergenic region lengths. Output files to a folder called ecoli_simulation/.  
+    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 100 --snp TRUE –s 5 --indel 3 –n 500 –m 100 --duplicate TRUE –c 10_   
+
+
+### License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
