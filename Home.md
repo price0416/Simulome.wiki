@@ -12,6 +12,21 @@
 
 Simulome provides a powerful and easy to use tool for creating pseudo-genomes and mutated variants for prokaryotes.  Simulome makes it possible to create genomes based on any bacterial species, while controlling for a variety of factors.  Furthermore, it provides a range of options that can be used in combination to create mutated variants of the simulated genome, which allows for controlled testing of specific genomic conditions.  Simulome can be used in combination with reads generated from next-generation sequencing platforms or alternatively with NGS read simulation packages.  
 
+Simulome takes an existing genome and the corresponding annotation information for that genome and samples a subset of the genes to use as a simulated genome.  Sampling is performed based read length and genes are selected to approximate a normal distribution of read lengths.  An initial simulation is created by using these sampled genes in conjunction with non-duplicating intergenic regions, whose properties can be specified by the user.  Once the initial genome is simulated, a variant genome can be simulated to meet desired specifications.  Three run modes are available and can be used in any combination to produce variants of the simulated genome containing SNPs, indels, and/or duplicate regions.  Additional optional arguments are available to allow direct control over selection criteria and genomic structure. The resulting simulations will each be provided as a FASTA nucleotide file and a GTF/GFF3 annotation file.
+
+
+## Dependencies
+Simulome was developed in a linux/unix environment and requires the following libraries for proper functionality.  
+•	Python 2.7.2  
+•	Biopython 1.6.1+  
+•	BLAST 2.3.0+   
+
+
+
+**Usage:**  
+_python simulome.py -f \<genome.fasta\> -a \<genome.gff\> -o \<destination\> \<RUN MODE\>  \<OPTIONAL ARGUMENTS\>_
+
+For detailed usage instructions, please see the Simulome manual.
 
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
