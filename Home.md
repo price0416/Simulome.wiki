@@ -1,7 +1,7 @@
 # Simulome
 
 **October 21, 2016**  
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Author:** Adam Price  
 **Maintainer:** Adam Price  
 **Contact:** <price0416@gmail.com>  
