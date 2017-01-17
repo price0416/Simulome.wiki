@@ -10,9 +10,11 @@
 
 
 
-Simulome provides a powerful and easy to use tool for creating pseudo-genomes and mutated variants for prokaryotes.  Simulome makes it possible to create genomes based on any bacterial species, while controlling for a variety of factors.  Furthermore, it provides a range of options that can be used in combination to create mutated variants of the simulated genome, which allows for controlled testing of specific genomic conditions.  Simulome can be used in combination with reads generated from next-generation sequencing platforms or alternatively with NGS read simulation packages.  
+Simulome provides a powerful and easy to use tool for creating pseudo-genomes and mutated variants for prokaryotes.  Simulome makes it possible to create genomes based on any prokaryotic species, while controlling for a variety of factors.  It provides a range of options that can be used in combination to create mutated variants of the simulated genome, which allows for controlled testing of specific genomic conditions.  Simulome can be used in combination with reads generated from next-generation sequencing platforms or alternatively with NGS read simulation packages.  
 
-Simulome takes an existing genome and the corresponding annotation information for that genome and samples a subset of the genes to use as a simulated genome.  Sampling is performed based read length and genes are selected to approximate a normal distribution of read lengths.  An initial simulation is created by using these sampled genes in conjunction with non-duplicating intergenic regions, whose properties can be specified by the user.  Once the initial genome is simulated, a variant genome can be simulated to meet desired specifications.  Three run modes are available and can be used in any combination to produce variants of the simulated genome containing SNPs, indels, and/or duplicate regions.  Additional optional arguments are available to allow direct control over selection criteria and genomic structure. The resulting simulations will each be provided as a FASTA nucleotide file and a GTF/GFF3 annotation file.
+Simulome takes an existing genome and the corresponding annotation information for that genome and samples a subset of the genes to use as a simulated genome.  Sampling is performed based gene length and genes are selected to approximate a normal distribution of read lengths.  That is, the mean length of all genes in the provided reference genome and the standard deviation are calculated, and genes are then sampled such that the mean and standard deviation of the simulated reference genome approximates that of the originally provided genome. An initial simulation is created by using these sampled genes in conjunction with non-duplicating intergenic regions, or by randomly sampling from the intergenic regions of the provided reference genomes.  Once the initial genome is simulated, a variant genome can be simulated to meet desired specifications.  Alternatively, users can specify not to simulate a pseudo-genome and can directly apply Simulome’s variant tools to create a mutated genome based directly on the provided reference genome.  Four run modes are available and can be used in any combination to produce variants containing SNPs, Synonymous/nonsynonymous mutations, indels, and/or duplicate regions.  Additional optional arguments are available to allow direct control over selection criteria and genomic structure. The resulting simulations will each be provided as a FASTA nucleotide file, a GTF/GFF3 annotation file, and a variant metadata file.
+
+Each run mode can be configured to introduce either an exact number of mutations in each gene, or otherwise to simulate variants in a range based on a Gaussian distribution with user-defined means and standard deviations.  Intergenic regions can be determined in a variety of ways. Users can either specify the use of randomly generated intergenic regions, or can alternatively use actual intergenic sequence data from the provided reference genome.  Randomly generated sequences are generated such that each base has a 25% chance of being selected for any given position.  When actual intergenic regions are used, all intergenic regions for the provided reference genome are extracted and segments are randomly sampled for when necessary.  In both cases, users can specify intergenic length or allow randomly sized intergenic regions to be simulated. 
 
 Simulome can be used in combination with read simulators such as [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/) to create completely controlled simulations. 
 
@@ -28,32 +30,6 @@ Simulome was developed in a linux/unix environment and requires the following li
 •	BLAST 2.3.0+   
 
 
-
-**Usage:**  
-_python simulome.py -f \<genome.fasta\> -a \<genome.gff\> -o \<destination\> \<RUN MODE\>  \<OPTIONAL ARGUMENTS\>_
-
 For detailed usage instructions, please see the [Simulome manual](https://github.com/price0416/Simulome/raw/master/Manual.pdf).
 
-
-### Examples
-* Simulate a genome based on e.coli containing 100 genes, output files to a folder called ecoli_simulation/.  
-    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 100_  
-
-* Simulate a genome based on e.coli containing 500 genes, and a variant of the simulated genome in which each gene contains 10 SNPs, output to a folder called ecoli_simulation/.  
-    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 500 --snp TRUE –s 10_  
-
-* Simulate a genome based on e.coli containing 500 genes, and a variant of the simulated genome in which each gene contains 10 SNPs that are concentrated in 50 base pair windows, output to a folder called ecoli_simulation/.  
-    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 500 --snp TRUE –s 10  -w 50_  
-
-* Simulate a genome based on e.coli containing 100 genes, and a variant of the simulated genome in which each gene contains an insertion event of length 100, output files to a folder called ecoli_simulation/.  
-    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 100 --indel 1 –n 100_  
-
-* Simulate a genome based on e.coli containing 100 genes, and a variant of the simulated genome in which each gene contains an insertion event of length 100, and two deletion events of length 25, output files to a folder called ecoli_simulation/.  
-    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 100 --indel 3 –n 100 –m 25 –d 2_  
-
-* Simulate a genome based on e.coli containing 100 genes, and a variant in which 10% of the genome is duplicated, output files to a folder called ecoli_simulation/.  
-    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 100 --duplicate TRUE  –c 10_  
-
-* Simulate a genome based on e.coli containing 100 genes, with a variant genome in which each gene contains 5 SNPs, an insertion of length 500, a deletion of length 100, 10% genome duplication, and random intergenic region lengths. Output files to a folder called ecoli_simulation/.  
-    > _python simulome.py -f ecoli_genome.fasta -a ecoli_anno.gtf -o ecoli_simulation -g 100 --snp TRUE –s 5 --indel 3 –n 500 –m 100 --duplicate TRUE –c 10_   
 
