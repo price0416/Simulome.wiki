@@ -2,6 +2,7 @@
 
 **Updated: January 17, 2017**  
 **Version:** 1.2
+
 **Author:** Adam Price  
 **Maintainer:** Adam Price  
 **Contact:** <price0416@gmail.com>  
