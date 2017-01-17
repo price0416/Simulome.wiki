@@ -1,11 +1,11 @@
 # Simulome
 
-**October 21, 2016**  
-**Version:** 1.0.1  
+**Updated: January 17, 2017**  
+**Version:** 1.2
 **Author:** Adam Price  
 **Maintainer:** Adam Price  
 **Contact:** <price0416@gmail.com>  
-**Copyright:** Adam Price, 2016  
+**Copyright:** Adam Price, 2017  
 **License:** MIT  
 
 
@@ -30,6 +30,6 @@ Simulome was developed in a linux/unix environment and requires the following li
 •	BLAST 2.3.0+   
 
 
-For detailed usage instructions, please see the [Simulome manual](https://github.com/price0416/Simulome/raw/master/Manual.pdf).
+For detailed usage instructions and additional detail on the capabilities of Simulome, please see the [Simulome manual](https://github.com/price0416/Simulome/raw/master/Manual.pdf).
 
 
